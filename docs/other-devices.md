@@ -88,7 +88,7 @@ Things to know:
 * S Voice targets API 19, so on Android 6+ its permissions are granted at install time, not
   requested at runtime.
 * If S Voice refuses to start on a non-Samsung device, it is missing a Samsung framework
-  service and there is no fix short of a Samsung ROM. Fall back to a standalone assistant app.
+  service and there is no fix short of a Samsung ROM.
 
 ## 3. Configure the key
 

@@ -105,21 +105,11 @@ Tap **Install Frida payload** again after each APK update, because the scripts s
 APK. `su` is used only to copy the payload, read the bridge state and run the injector; no extra
 permissions are declared.
 
-## No-root assistant (fallback)
+## Phone actions
 
-S Voice cannot be hooked without root or Xposed, so the S Voice bridge is root-only. The app
-always shows an **Open no-root assistant (no root needed)** button under the bridge controls,
-so the fallback is reachable on rooted and unrooted phones alike.
-
-That screen is a small assistant of its own: Android's speech recognizer (or the text field)
-feeds Gemini, the answer is shown and spoken with TTS, and the phone actions are carried out
-through normal Android intents. It never touches S Voice, so there is no bubble UI and no
-"Hi Galaxy" wake word. The first install asks for call, SMS, contacts, calendar and microphone
-permissions for exactly these features; on Android 5.x they are granted at install.
-
-The same actions are available in the rooted S Voice bridge: the model returns an `action`
-object, and the bridge executes it with S Voice's own permissions before it speaks the
-confirmation. If an action fails, the reason is spoken instead of a false success.
+The model returns an `action` object, and the bridge executes it with S Voice's own permissions
+before it speaks the confirmation. If an action fails, the reason is spoken instead of a false
+success.
 
 | Ask for | Action |
 | --- | --- |
@@ -233,12 +223,11 @@ ASR_THINKING / IDLE)`, `DialogFragment.addDialogBubble(USER / VLINGO / ERROR, â€
 
 * **All** requests go to Gemini, including phrases S Voice would normally execute locally
   ("call mom", "set an alarm"). The assistant performs the phone actions listed under
-  [No-root assistant](#no-root-assistant-fallback) by returning an action the bridge executes;
+  [Phone actions](#phone-actions) by returning an action the bridge executes;
   commands outside that list still become conversational answers, because interception happens
   before S Voice's own command handling.
-* Actions that need a radio toggle run with the host app's permissions. The no-root assistant
-  declares Wi-Fi/Bluetooth permissions; inside S Voice the same calls use S Voice's own
-  permissions, so a toggle it was never granted is refused with a spoken reason.
+* Actions that need a radio toggle run with S Voice's permissions, so a toggle it was never
+  granted is refused with a spoken reason.
 * The **"Hi Galaxy" wake word is not bridged**. It uses Samsung's own wake-up recorder; the
   module deliberately leaves that path untouched instead of fighting it for the microphone.
   Tap the mic instead.
